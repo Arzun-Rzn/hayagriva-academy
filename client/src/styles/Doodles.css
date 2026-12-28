@@ -1,0 +1,60 @@
+@keyframes doodleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes dashSpin {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.doodle-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.doodle-float {
+  animation: doodleFloat 5.5s var(--ease-snappy) infinite;
+}
+
+.doodle-float-delayed {
+  animation: doodleFloat 6.8s var(--ease-snappy) 1.2s infinite;
+}
+
+.doodle-orbit {
+  stroke-dasharray: 7 9;
+  animation: dashSpin 28s linear infinite;
+}
+
+.doodle-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tint);
+  border: 1.5px dashed rgba(23, 37, 84, 0.25);
+  transition: transform 0.28s var(--ease-snappy), border-color 0.28s var(--ease-snappy),
+    background-color 0.28s var(--ease-snappy);
+}
+
+.doodle-badge svg {
+  width: 32px;
+  height: 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-float,
+  .doodle-float-delayed,
+  .doodle-orbit {
+    animation: none;
+  }
+}
